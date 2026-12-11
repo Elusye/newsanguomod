@@ -454,5 +454,6 @@
   "NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.title": "卧龙诸葛",
   "NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.description": "给予{DragonOmenPower:diff()}层[gold]帝王之征[/gold]。\n这张牌每被打出一次，在本场战斗中其给予的[gold]帝王之征[/gold]层数减少4。",
   "NEWSANGUO_CARD_HAH_NO_RETREAT.selectionScreenPrompt": "选择至多{Cards}张牌获得保留。",
-  "NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.transformedTitle": "奶龙谋士"
+  "NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.transformedTitle": "奶龙谋士",
+  "NEWSANGUO_CARD_THINK_IT_OVER.selectionScreenPrompt": "选择至多{Cards}张手牌放回抽牌堆。"
 }

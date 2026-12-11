@@ -454,5 +454,6 @@
   "NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.title": "Sleeping Dragon Zhuge",
   "NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.description": "Apply {DragonOmenPower:diff()} [gold]Dragon Omen[/gold].\nEach time this card is played, it applies 4 less [gold]Dragon Omen[/gold] for the rest of combat.",
   "NEWSANGUO_CARD_HAH_NO_RETREAT.selectionScreenPrompt": "Choose up to {Cards} cards to gain Retain.",
-  "NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.transformedTitle": "Baby Dragon Strategist"
+  "NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.transformedTitle": "Baby Dragon Strategist",
+  "NEWSANGUO_CARD_THINK_IT_OVER.selectionScreenPrompt": "Choose up to {Cards} cards in your hand to return to your draw pile."
 }

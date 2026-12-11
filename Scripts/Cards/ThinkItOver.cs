@@ -26,7 +26,7 @@ public sealed class ThinkItOver : NewsanguoCardTemplate
         var discard = PileType.Discard.GetPile(Owner);
         int count = Math.Min(returned.Count, discard.Cards.Count);
         if (count == 0) return;
-        var selected = await CardSelectCmd.FromCombatPile(context, discard, Owner, new CardSelectorPrefs(SelectionScreenPrompt, count));
+        var selected = await CardSelectCmd.FromCombatPile(context, discard, Owner, new CardSelectorPrefs(new LocString("cards", "NEWSANGUO_CARD_SELECT_FROM_DISCARD"), count));
         await CardPileCmd.Add(selected, PileType.Hand);
     }
     protected override void OnUpgrade() => DynamicVars["Cards"].UpgradeValueBy(1m);
