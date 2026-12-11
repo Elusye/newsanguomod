@@ -39,8 +39,8 @@ public static class ChallengeSelectionPatch
             selector.AddItem(label);
 
         selector.TooltipText = chinese
-            ? "试炼独立生效。\n试炼1（基础/升级）：\n共饮一杯：3/4酒力\n有本事你就砍了去！：6/8酒力\n真的是要醉啦！：4/6酒力\n陶醉：3/5酒力\n帅台设宴：3/4酒力\n走，喝酒去！：2/3酒力两次，1/2层换大盏\n不缺吃穿：每回合2/3酒力\n咱家不怕酸！：失去酒力后获得1/2酒力\n换大盏：1/2层\n未列出的数值不变。"
-            : "Trials are independent.\nTrial 1: Reduce Wine and Bigger Goblet amounts on specified cards only.";
+            ? "试炼独立生效。\n试炼1（基础/升级）：\n共饮一杯：3/4酒力\n一醉方休：每次3/5酒力\n有本事你就砍了去！：6/8酒力\n真的是要醉啦！：4/6酒力\n陶醉：3/5酒力\n帅台设宴：3/4酒力\n走，喝酒去！：2/3酒力两次，1/2层换大盏\n不缺吃穿：每回合2/3酒力\n咱家不怕酸！：失去酒力后获得1/2酒力\n换大盏：1/2层\n未列出的数值不变。"
+            : "Trials are independent.\nTrial 1: Reduce Wine and Bigger Goblet amounts on specified cards only.\nDrink Till Drunk: 3/5 Wine per gain.";
 
         if (__instance.Lobby.NetService.Type == NetGameType.Client)
         {

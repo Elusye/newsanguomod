@@ -17,10 +17,11 @@ public sealed class DrinkTillDrunk : NewsanguoCardTemplate
  protected override bool HasEnergyCostX => true;
  public DrinkTillDrunk() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self) { }
  public override CardAssetProfile AssetProfile => new(PortraitPath: "res://newsanguo/images/cards/DrinkTillDrunk.png");
- protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DrunkenMightPower>(5m)];
+ protected override IEnumerable<DynamicVar> CanonicalVars => [new TrialPowerVar<DrunkenMightPower>(5m, 2m, 3m, 2m)];
  protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<DrunkenMightPower>()];
  protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
  {
+  TrialCardValues.Refresh(this);
   NewsanguoSfx.Play("event:/newsanguo/sfx/drink_till_drunk");
   int count=ResolveEnergyXValue();
   for(int i=0;i<count;i++) await PowerCmd.Apply<DrunkenMightPower>(context,Owner.Creature,DynamicVars["DrunkenMightPower"].BaseValue,Owner.Creature,this);

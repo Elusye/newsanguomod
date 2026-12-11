@@ -32,7 +32,9 @@ public sealed class Flourishing : NewsanguoCardTemplate
             ModelDb.Card<ZhouYafu>(),
             ModelDb.Card<SoImpressive>(),
             ModelDb.Card<NoReturn>(),
-            ModelDb.Card<MyThreeGenerals>()
+            ModelDb.Card<MyThreeGenerals>(),
+            ModelDb.Card<SleepingDragonZhuge>(),
+            ModelDb.Card<StandardCamp>()
         ];
         List<CardModel> options = CardFactory.GetDistinctForCombat(
             Owner, pool, 3, Owner.RunState.Rng.CombatCardGeneration).ToList();

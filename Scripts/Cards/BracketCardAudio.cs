@@ -171,6 +171,7 @@ internal static class BracketCardAudio
     internal static string? Get(CardModel? card)
     {
         if (card is null or SunBen) return null;
+        if (card is SleepingDragonZhuge dragon) return dragon.PlaySoundPath;
         for (var type = card.GetType(); type is not null; type = type.BaseType)
             if (Sounds.TryGetValue(type.Name, out var sound)) return sound;
         return null;

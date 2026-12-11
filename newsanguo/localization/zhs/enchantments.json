@@ -1,6 +1,6 @@
 {
   "NEWSANGUO_ENCHANTMENT_FINE_TUNING.title": "微调",
-  "NEWSANGUO_ENCHANTMENT_FINE_TUNING.description": "每当你抽到这张牌时，其获得的[gold]格挡[/gold]永久-1或+1。如果这张牌能提供大于15点格挡，必定-1。",
+  "NEWSANGUO_ENCHANTMENT_FINE_TUNING.description": "每当你抽到这张牌时，其获得的[gold]格挡[/gold]永久-1或+1。如果这张牌能提供小于6点格挡，必定+1；大于15点格挡，必定-1。",
   "NEWSANGUO_ENCHANTMENT_MELLOW_WINE.title": "醇醪",
   "NEWSANGUO_ENCHANTMENT_MELLOW_WINE.description": "打出此牌后，返还此牌消耗的[gold]酒力[/gold]。",
   "NEWSANGUO_ENCHANTMENT_FRAGILE.title": "易碎",

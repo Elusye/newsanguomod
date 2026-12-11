@@ -163,38 +163,17 @@ def image_content_hash(path):
 
 
 def asset_scan():
-    sources = [(p,p.read_text(encoding='utf-8-sig', errors='replace')) for p in (ROOT/'Scripts').rglob('*.cs')]
-    alltext = '\n'.join(t for _,t in sources)
-    rows=[]; known=set()
-    for p,t in sources:
-        refs=re.findall(r'res://(newsanguo/(?:images|audios)/[^"\s]+\.(?:png|mp3|ogg|wav))',t)
-        for ref in refs:
-            if '{' in ref:
-                ref=ref.replace('{GetType().Name}',p.stem)
-            if '{' in ref:
-                rows.append(f'动态路径，人工核对：{ref} ({p.name})'); continue
-            known.add(ref)
-            if not (ROOT/ref).exists(): rows.append('缺失：'+ref)
-        for key in re.findall(r'event:/newsanguo/sfx/([a-z0-9_]+)',t):
-            if not any((ROOT/f'newsanguo/audios/{key}.{ext}').exists() for ext in ['mp3','ogg','wav']): rows.append(f'音效接口无文件：{key} ({p.name})')
-    placeholder = ROOT/'newsanguo/images/cards/SunBen.png'
-    placeholder_hash = image_content_hash(placeholder) if placeholder.is_file() else None
-    hashes={}
-    for folder in ['images','audios']:
-        for p in (ROOT/f'newsanguo/{folder}').rglob('*'):
-            if p.suffix.lower() not in ['.png','.mp3','.ogg','.wav']: continue
-            digest=hashlib.sha256(p.read_bytes()).hexdigest(); hashes.setdefault(digest,[]).append(p.relative_to(ROOT).as_posix())
-            if p.suffix.lower() == '.png' and placeholder_hash and p != placeholder:
-                try:
-                    if image_content_hash(p) == placeholder_hash:
-                        rows.append('缺失（仍为占位图，与 SunBen.png 内容相同）：'+p.relative_to(ROOT).as_posix())
-                except (OSError, ValueError) as exc:
-                    rows.append(f'图片无法读取：{p.relative_to(ROOT).as_posix()}（{exc}）')
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('newsanguo_asset_audit',TOOLBOX_DIR/'asset_audit.py')
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module.scan(ROOT)
 
-            if p.relative_to(ROOT).as_posix() not in known and p.stem not in alltext:
-                rows.append('疑似未引用（动态路径可能使用）：'+p.relative_to(ROOT).as_posix())
-    rows += ['相同内容：'+' / '.join(group) for group in hashes.values() if len(group)>1]
-    return '\n'.join(dict.fromkeys(rows)) or '未发现问题'
+
+def asset_report_text(report,details=False,duplicates=False):
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('newsanguo_asset_report',TOOLBOX_DIR/'asset_audit.py')
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module.render(report,details,duplicates)
 
 
 def loc_scan():
@@ -302,6 +281,13 @@ class App:
             remember=lambda folder:self.remember_dir('event_art',folder))
         root.minsize(1120,850)
         self.button('素材检查','扫描素材',lambda:self.work('素材检查',asset_scan))
+        self.asset_result=None
+        self.asset_details=tk.BooleanVar(value=False)
+        self.asset_duplicates=tk.BooleanVar(value=False)
+        ttk.Checkbutton(self.pages['素材检查'][0],text='详细诊断',variable=self.asset_details,command=self.refresh_asset_report).pack(side='left')
+        ttk.Checkbutton(self.pages['素材检查'][0],text='重复素材',variable=self.asset_duplicates,command=self.refresh_asset_report).pack(side='left')
+        self.button('素材检查','复制待补清单',self.copy_asset_missing)
+
         self.button('本地化检查','检查中英文本',lambda:self.work('本地化检查',loc_scan))
         self.button('日志分析','选择日志并分析…',self.log)
         self.query=tk.StringVar(); ttk.Entry(self.pages['卡牌查询'][0],textvariable=self.query,width=25).pack(side='left')
@@ -344,7 +330,17 @@ class App:
             try: save_font_size(size,self.config_path)
             except OSError: pass
     def button(self,page,label,cmd): ttk.Button(self.pages[page][0],text=label,command=cmd).pack(side='left',padx=3)
+    def refresh_asset_report(self):
+        if self.asset_result is not None:
+            self.show('素材检查',self.asset_result)
+    def copy_asset_missing(self):
+        if self.asset_result is None:return
+        self.root.clipboard_clear()
+        self.root.clipboard_append(asset_report_text(self.asset_result))
     def show(self,page,value):
+        if page=='素材检查' and isinstance(value,dict):
+            self.asset_result=value
+            value=asset_report_text(value,self.asset_details.get(),self.asset_duplicates.get())
         self.reports[page]=str(value); t=self.pages[page][1]; t.delete('1.0','end'); t.insert('end',value)
     def work(self,page,fn):
         self.show(page,'处理中…')

@@ -24,6 +24,7 @@ public sealed class SleepingDragonZhuge : NewsanguoCardTemplate
  }
  public SleepingDragonZhuge() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy) { }
  public override CardAssetProfile AssetProfile => new(PortraitPath: "res://newsanguo/images/cards/SleepingDragonZhuge.png");
+ internal string PlaySoundPath => TimesPlayed >= 3 ? "event:/newsanguo/sfx/baby_dragon_strategist" : "event:/newsanguo/sfx/sleeping_dragon_zhuge";
  public override string PortraitPath => TimesPlayed>=3 ? "res://newsanguo/images/cards/BabyDragonStrategist.png" : base.PortraitPath;
  public override string Title => TimesPlayed>=3 ? new MegaCrit.Sts2.Core.Localization.LocString("cards","NEWSANGUO_CARD_SLEEPING_DRAGON_ZHUGE.transformedTitle").GetFormattedText()+(IsUpgraded?"+":"") : base.Title;
  protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DragonOmenPower>(16m)];
@@ -31,7 +32,7 @@ public sealed class SleepingDragonZhuge : NewsanguoCardTemplate
  protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
  {
   ArgumentNullException.ThrowIfNull(play.Target);
-  NewsanguoSfx.Play("event:/newsanguo/sfx/sleeping_dragon_zhuge");
+  NewsanguoSfx.Play(PlaySoundPath);
   await PowerCmd.Apply<DragonOmenPower>(context,play.Target,DynamicVars["DragonOmenPower"].BaseValue,Owner.Creature,this);
   TimesPlayed++;
  }

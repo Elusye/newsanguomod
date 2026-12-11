@@ -42,7 +42,8 @@ public sealed class FineTuning : ModEnchantmentTemplate
     {
         if (card != Card) return Task.CompletedTask;
 
-        bool decrease = GetPreviewBlock(card) > 15m || card.Owner.RunState.Rng.Niche.NextInt(2) == 0;
+        decimal block = GetPreviewBlock(card);
+        bool decrease = block >= 6m && (block > 15m || card.Owner.RunState.Rng.Niche.NextInt(2) == 0);
         BlockAdjustment += decrease ? -1 : 1;
         if (card.DeckVersion?.Enchantment is FineTuning original)
             original.BlockAdjustment = BlockAdjustment;
