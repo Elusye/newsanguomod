@@ -10,5 +10,7 @@
   "NEWSANGUO_VIRTUAL_CARD.title": "虚拟牌",
   "NEWSANGUO_VIRTUAL_CARD.description": "虚拟牌打出后既不会进入[gold]弃牌堆[/gold]也不会进入[gold]消耗牌堆[/gold]。",
   "NEWSANGUO_BALANCE_ADJUSTMENTS.title": "原版向调整",
-  "NEWSANGUO_BALANCE_ADJUSTMENTS.description": "这张牌已应用原版向调整，以蓝色边框标识。具体改动可在新三国设置中查看。"
+  "NEWSANGUO_BALANCE_ADJUSTMENTS.description": "这张牌已应用原版向调整，以蓝色边框标识。具体改动可在新三国设置中查看。",
+  "NEWSANGUO_DURABILITY.title": "耐久度",
+  "NEWSANGUO_DURABILITY.description": "你每受到一次未被格挡的伤害，耐久度-1。\n在战斗结束时，耐久度为0的卡牌将会从牌组中移除。"
 }

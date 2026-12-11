@@ -30,7 +30,7 @@ public class BrightFuturePower : ModPowerTemplate
         card is not newsanguo.Scripts.Cards.Release and not newsanguo.Scripts.Cards.Megalovania
             and not VoidForm and not Neurosurge and not Royalties;
 
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
+    public override async Task BeforeHandDraw(Player player, PlayerChoiceContext context, ICombatState combatState)
     {
         if (player.Creature != Owner || !Owner.IsAlive || CombatManager.Instance.IsOverOrEnding) return;
         // 使用全游戏已注册卡牌，不限角色卡池；固定排序保证联机各端的随机候选顺序一致。

@@ -82,7 +82,9 @@ public class MilitaryCudgel : NewsanguoCardTemplate
         }
 
         CardModel cudgel = combatState.CreateCard<MilitaryCudgel>(owner);
-        await CardPileCmd.AddGeneratedCardsToCombat([cudgel], destination, owner);
+        var result = await CardPileCmd.AddGeneratedCardsToCombat([cudgel], destination, owner);
+        if (destination != PileType.Hand)
+            CardCmd.PreviewCardPileAdd(result);
         return cudgel;
     }
 }

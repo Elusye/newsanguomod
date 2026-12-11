@@ -27,7 +27,7 @@ public class MarshalsTerraceFeast : NewsanguoCardTemplate
 
     // 卡牌基础数值：获得 5 点酒力，抽 1 张牌
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DrunkenMightPower>(5m),
+        new TrialPowerVar<DrunkenMightPower>(5m, 1m, 3m, 1m),
         new CardsVar(1)
     ];
 
@@ -41,6 +41,7 @@ public class MarshalsTerraceFeast : NewsanguoCardTemplate
     // 打出时的效果逻辑
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        TrialCardValues.Refresh(this);
         // 播放出牌音效
         NewsanguoSfx.Play("event:/newsanguo/sfx/marshals_terrace_feast");
 

@@ -22,7 +22,7 @@ public sealed class NurseryRhymePower : ModPowerTemplate
         IconPath: "res://newsanguo/images/powers/NurseryRhymePower.png",
         BigIconPath: "res://newsanguo/images/powers/NurseryRhymePowerBig.png");
 
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
+    public override async Task BeforeHandDraw(Player player, PlayerChoiceContext context, ICombatState combatState)
     {
         if (player.Creature != Owner || !Owner.IsAlive || CombatManager.Instance.IsOverOrEnding) return;
 

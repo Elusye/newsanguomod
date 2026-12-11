@@ -162,8 +162,8 @@
   "NEWSANGUO_POWER_DONT_BE_ANGRY_POWER.description": "本回合每受到一次攻击，就从消耗牌堆中随机打出攻击牌。",
   "NEWSANGUO_POWER_DONT_BE_ANGRY_POWER.smartDescription": "本回合每受到一次攻击，就从消耗牌堆中随机打出[blue]{Amount}[/blue]张攻击牌。",
   "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.title": "逃一个赏一个",
-  "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.description": "每当你在回合进行中丢弃一张牌时，抽牌。",
-  "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.smartDescription": "每当你在回合进行中丢弃一张牌时，抽[blue]{Amount}[/blue]张牌。",
+  "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.description": "每当你有一张牌被[gold]消耗[/gold]时，获得点[gold]酒力[/gold]。",
+  "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.smartDescription": "每当你有一张牌被[gold]消耗[/gold]时，获得[blue]{Amount}[/blue]点[gold]酒力[/gold]。",
   "NEWSANGUO_REVERSAL_WEAK.title": "虚弱（已反转）",
   "NEWSANGUO_REVERSAL_WEAK.description": "虚弱的效果已反转，造成的攻击伤害增加[blue]{Percent:0.##}%[/blue]。",
   "NEWSANGUO_REVERSAL_WEAK.smartDescription": "[blue]{Amount}[/blue]回合内，造成的攻击伤害增加[blue]{Percent:0.##}%[/blue]。",
@@ -188,8 +188,8 @@
   "NEWSANGUO_POWER_WINE_IS_THE_OLD_HERO_POWER.title": "酒是老英雄",
   "NEWSANGUO_POWER_WINE_IS_THE_OLD_HERO_POWER.description": "在你的下回合开始时，每层该能力使你获得等同于当前[gold]格挡[/gold]值一半的{WinePowerName}。",
   "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.title": "顺应天意",
-  "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.description": "每当你获得[gold]天意之力[/gold]时，额外获得天意之力。",
-  "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.smartDescription": "每当你获得[gold]天意之力[/gold]时，额外获得[blue]{Amount}[/blue]点。",
+  "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.description": "每当你获得[gold]天意之力[/gold]时，抽1张牌。",
+  "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.smartDescription": "每当你获得[gold]天意之力[/gold]时，抽[blue]{Amount}[/blue]张牌。",
   "NEWSANGUO_REVERSAL_TAINTED.title": "污染（已反转）",
   "NEWSANGUO_REVERSAL_TAINTED.description": "污染的效果已反转，受到的攻击伤害减少[blue]{Amount}[/blue]点。在敌方回合结束时移除。",
   "NEWSANGUO_REVERSAL_TAINTED.smartDescription": "污染的效果已反转，受到的攻击伤害减少[blue]{Amount}[/blue]点。在敌方回合结束时移除。",
@@ -201,5 +201,8 @@
   "NEWSANGUO_POWER_OLD_HARD_TO_KILL_POWER.smartDescription": "每次受到的伤害不会超过[blue]{Amount}[/blue]点。",
   "NEWSANGUO_POWER_OLD_MYTHIC_FORM_POWER.title": "神话形态（旧）",
   "NEWSANGUO_POWER_OLD_MYTHIC_FORM_POWER.description": "在你的回合开始时，将[blue]{Amount}[/blue]张随机[gold]塔罗牌[/gold]加入你的[gold]手牌[/gold]，其中[blue]{Upgraded}[/blue]张为升级版。",
-  "NEWSANGUO_POWER_OLD_MYTHIC_FORM_POWER.smartDescription": "在你的回合开始时，将[blue]{Amount}[/blue]张随机[gold]塔罗牌[/gold]加入你的[gold]手牌[/gold]，其中[blue]{Upgraded}[/blue]张为升级版。"
+  "NEWSANGUO_POWER_OLD_MYTHIC_FORM_POWER.smartDescription": "在你的回合开始时，将[blue]{Amount}[/blue]张随机[gold]塔罗牌[/gold]加入你的[gold]手牌[/gold]，其中[blue]{Upgraded}[/blue]张为升级版。",
+  "NEWSANGUO_POWER_FINE_SPIRIT_POWER.title": "好，好志气",
+  "NEWSANGUO_POWER_FINE_SPIRIT_POWER.description": "本回合内，每打出一张牌，在下回合内获得力量。",
+  "NEWSANGUO_POWER_FINE_SPIRIT_POWER.smartDescription": "本回合内，每打出一张牌，在下回合内获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
 }

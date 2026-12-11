@@ -36,5 +36,9 @@
   "NEWSANGUO_RELIC_SELF_CONTROL.flavor": "As long as the green hills stand, there will be firewood!",
   "NEWSANGUO_RELIC_HEIRLOOM_CODEX.title": "Heirloom Codex",
   "NEWSANGUO_RELIC_HEIRLOOM_CODEX.description": "At the end of each combat, add the last card you played this combat to your deck and enchant it with [purple]Fragile[/purple].",
-  "NEWSANGUO_RELIC_HEIRLOOM_CODEX.flavor": "Only the final stroke remains."
+  "NEWSANGUO_RELIC_HEIRLOOM_CODEX.flavor": "Only the final stroke remains.",
+  "NEWSANGUO_RELIC_MARTIAL_SAINT.title": "Martial Saint",
+  "NEWSANGUO_RELIC_MARTIAL_SAINT.description": "At the start of your turn, [gold]Transform[/gold] any number of cards in your [gold]hand[/gold] into [gold]Soldier+[/gold] enchanted with [purple]Mellow Wine[/purple].",
+  "NEWSANGUO_RELIC_MARTIAL_SAINT.flavor": "Heroes across the land tremble at my name!",
+  "NEWSANGUO_RELIC_MARTIAL_SAINT.selectionPrompt": "Choose any number of cards in your hand to transform into Soldier+ enchanted with Mellow Wine."
 }

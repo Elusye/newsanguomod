@@ -1,9 +1,9 @@
 # AGENTS.md — 新三国（newsanguo）开发手册
 
-> 本文件是本仓库的**工作区指令**。每个新会话开工前先读完它，然后**只做某一个「线程」范围内的改动**（§1）。
+> 本文件是本仓库的**工作区指令**。每个新会话开工前先读完它，然后**只做当前任务范围内的改动**（§1）。
 > 安装/联机/构建的基础说明见 `README.md`——注意它已部分过时：现在有**曹魏与蜀汉两个角色**，RitsuLib 依赖版本以 `newsanguo.json` 为准。
 
-版本：mod `newsanguo` 0.3.3 / 依赖 `STS2-RitsuLib >= 0.6.2` / 游戏 `>= 0.111.0`（`newsanguo.json`）。
+版本与支持范围以当前工作区的 `newsanguo.json` 为准；编译依赖的精确版本以 `newsanguo.csproj` 为准。不要在本文重复维护版本号。
 
 ---
 
@@ -22,11 +22,11 @@
 
 ## 1. 线程地图（按功能切分会话）
 
-一条会话只做一条线程，避免上下文互相污染。每条线程的「常驻参考」是它反复要读的东西；不在本线程的文件不要顺手改。
+本文的「线程」指功能任务范围，不要求新建聊天或启动多个代理。一项任务只改其必要范围，每条线程的「常驻参考」是它反复要读的东西；不在本线程的文件不要顺手改。
 
 | # | 线程 | 范围 | 常驻参考 | 典型工作 |
 | --- | --- | --- | --- | --- |
-| 1 | **卡牌与能力** | `Scripts/Cards`、`Scripts/Powers`、`localization/*/{cards,powers}.json`、`Scripts/NewsanguoSfx.cs` 音效表 | `Scripts/Cards/Tremble.cs`、`Scripts/Cards/HeavenlyDeluge.cs`、`Scripts/Combat/HeavensForce.cs`、§3.1 落点清单 | 新增/调整卡牌与能力、数值与文案 |
+| 1 | **卡牌与能力** | `Scripts/Cards`、`Scripts/Powers`、`localization/*/{cards,powers}.json`、`Scripts/NewsanguoSfx.cs` 音效表 | `Scripts/Cards/GoldenRebellion.cs`、`Scripts/Cards/HeavenlyDeluge.cs`、`Scripts/Combat/HeavensForce.cs`、§3.1 落点清单 | 新增/调整卡牌与能力、数值与文案 |
 | 2 | **引擎补丁与战斗系统** | `Scripts/Patches`、`Scripts/Combat`、`Scripts/Monsters`、`Scripts/Api`、`Scripts/DevConsole`、`Scripts/Telemetry` | `.decompile/sts2full/sts2.decompiled.cs`（按行号 grep）、`.decompile/live111/`、docs/facts.md §4 | Harmony 补丁、引擎语义查证、联机同步 |
 | 3 | **角色 / 遗物 / 事件 / 设置（meta 框架）** | `Scripts/Characters`、`Relics`、`Potions`、`Events`、`Rewards`、`Settings`、`localization/*/{characters,relics,potions,events,ancients}.json` | `.decompile/STS2RitsuLib.Scaffolding.Characters*`、`.decompile/STS2RitsuLib.Settings`、docs/facts.md §4.2/4.5/4.6 | 卡池归属、可见性/解锁、设置页、先古对话 |
 | 4 | **美术与音频素材** | `materials/`、`newsanguo/images`、`newsanguo/audios` | docs/assets.md §6 命名约定、`AssetProfile` 路径写法 | 卡图/图标/音效补齐与替换 |
@@ -45,9 +45,9 @@
    ```
    PostBuild 会把 DLL 复制到 `E:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\newsanguo\newsanguo.dll`。
    汇报前**必须**比对构建产物 `.godot/mono/temp/bin/Debug/newsanguo.dll` 与 mods 目录那份的**大小 / 修改时间 / SHA256**一致（`Get-FileHash -Algorithm SHA256`）。
-   基线：改动前通常是 **0 错误 / 15 警告**（均为既有的 CS86xx 可空性警告，不要顺手"修"）。
+   基线以本次改动前的实际构建结果为准；区分既有警告和新增警告，不要顺手修改无关代码。
 2. **游戏运行中构建会因 DLL 锁定导致 PostBuild 复制失败**，此时让用户先关游戏，再手动复制并校验哈希。
-3. **pck 一律由用户重导**（用户明确约定）。改 `.cs` 不需要；改 `newsanguo/localization/**`、`newsanguo/images/**`、`newsanguo/audios/**`、`scenes/**` **必须**在汇报里提醒用户重导 pck（命令见 `README.md` §2）。设置页文案用 `ModSettingsText.Literal` 代码字面量，不走本地化 ⇒ 不需要重导。**打包配置不可回退**：`tools/.gdignore` 与 `export_presets.cfg` 的 `exclude_filter` 是 0.3.1 选牌事故的修复，详见 docs/facts.md §4.8。
+3. **资源改动后由负责集成的代理顺带重导 PCK**。改 `newsanguo/localization/**`、`newsanguo/images/**`、`newsanguo/audios/**`、`scenes/**` 等打包资源后，执行 `export-pck.ps1` 并确认导出、部署成功；仅 C# 改动通常不需要。设置页纯代码字面量不需要重导。并行交接的实现方遵守下方隔离规则，不自行向共享游戏目录导出。**打包配置不可回退**：`tools/.gdignore` 与 `export_presets.cfg` 的 `exclude_filter` 是打包事故修复，详见 docs/facts.md §4.8。
 4. **类名就是 id，不要擅自改名**。证据：`debug.log` 里 `Registered card: AlwaysMine (id=NEWSANGUO_CARD_ALWAYS_MINE)`；仓内没有任何 `override string Id`。改名 = 换 id ⇒ 老存档牌组里的这些牌失效，且要同步本地化键（zhs+eng）、卡图 PNG 与 `.godot` 的 `.import`、两个池列表、别处 `HoverTipFactory.FromCard<T>()` 引用。必须先让用户在 docs/todo.md §8「改名取舍」里拍板。派生规则已查证：id = `NEWSANGUO_CARD_` + `ToUpperSnakeCase(类名)`（`.decompile/loadout/Loadout.decompiled.cs:64134-64143`），**命名空间与显示名都不参与**——详见 docs/facts.md §4.9。
 5. **汇报用中文，精确到 `文件:行`**，附构建/部署证据；不要只写"已完成"。
 6. **不要整读 `.decompile/sts2full/sts2.decompiled.cs`（508,815 行）**：先 grep 关键词定位，只读那几十行；查到的结论回填 docs/facts.md §4，避免下一条线程重复查证。
@@ -71,7 +71,7 @@
 3. `newsanguo/localization/zhs/cards.json` 与 `.../eng/cards.json`：键 `NEWSANGUO_CARD_<类名转 UPPER_SNAKE>.title` / `.description`（映射例证：`MaClanQuadBlast` → `NEWSANGUO_CARD_MA_CLAN_QUAD_BLAST`，驼峰拆词）。
 4. 音效：`Scripts/NewsanguoSfx.cs` 头部注释 + 表内按字母序插 `["<snake_name>"] = 0f,`，音频文件 `newsanguo/audios/<snake_name>.mp3`（缺失不会崩，但会静音）。
 5. 卡图 PNG：`newsanguo/images/cards/<类名>.png`（缺失时用占位，见"待补素材"）。
-6. 提醒用户重导 pck。
+6. 由集成方重新导出并部署 PCK，核对导出结果。
 
 ### 3.2 改数值 / 文案
 数值写在 `CanonicalVars`，升级增量用 `UpgradeValueBy(...)` / `UpgradeValueBy(-1)`；描述里用 `{Damage:diff()}`、`{HeavensForcePower:inverseDiff()}` 等 SmartFormat，**改数值不需要动 JSON**（卡面是公式）。全仓改数值前后都 grep 一遍，确认没有第二处硬编码。
@@ -95,7 +95,7 @@
 | 要查什么 | 分册 | 原编号 |
 | --- | --- | --- |
 | 引擎 API 与已查证事实：能力移除/类型、角色选择可见性（测试模式）、单人多人卡牌过滤、RitsuLib 设置与跑局数据、卡池归属、天意之力与免费打出、反编译索引（`.decompile/`）、PCK 打包事故与验证基线、卡牌 id 派生与改名代价（含两批改名映射表）、`HoverTipFactory.FromCard<T>` 引用清单、命名空间统一、卡牌数量口径、素材/Godot 导入缓存改名规程、能力钩子 `ShouldReceiveCombatHooks` 语义 | `docs/facts.md` | §4.1–§4.14 |
-| 本地化：目录与键规则、SmartFormat、怪物图鉴招式名（`<怪物id>.moves.<状态名去掉 _MOVE>.title`）、JSON 写法与校验、改完必须提醒重导 pck | `docs/localization.md` | §5 |
+| 本地化：目录与键规则、SmartFormat、怪物图鉴招式名（`<怪物id>.moves.<状态名去掉 _MOVE>.title`）、JSON 写法与校验、改完由集成方重导 pck | `docs/localization.md` | §5 |
 | 素材：卡图/能力图/音频路径约定、`AssetProfile` 写法、待补素材清单 | `docs/assets.md` | §6 |
 | PostHog 数据分析：项目与 insight id、工具脚本、已知 SQL 限制 | `docs/posthog.md` | §7 |
 | 当前待办：待用户拍板、待实机验证、待用户执行 | `docs/todo.md` | §8.1–§8.3 |
@@ -107,7 +107,22 @@
 
 - 用户在 Windows 上、用中文交流；仓库注释、汇报一律中文。
 - 用户非常在意**精确**：汇报要给 `文件:行`、给构建结果、给部署产物的哈希；不要含糊说"应该没问题"。
-- 用户会自己实机验收并回来反馈，**不要假称已验证游戏内表现**；没实测就写"待实机确认"。
-- 用户自己负责重导 pck 与 git 推送；agent 只改代码/资源并提醒。
+- 用户会自己实机验收并回来反馈，**不要假称已验证游戏内表现**；未实测时在回复中明确说明，不写入待办 Markdown。
+- 默认只修改 **Beta 工作区**；仅当用户明确要求同步时才修改 Release，不把版本同步视为普通合入。
+- 仅在用户明确要求时执行 Git 提交、推送或发布；需要重导的 PCK 由集成方自动处理。
+- **不要将待实测事项新增到 Markdown 文件**。构建结果和未确认的实机表现直接在回复中说明。
+- 例行、可逆的实现细节在授权范围内自行处理；只对影响需求的歧义请求澄清。
 - 改动尽量小而聚焦，顺手发现的问题要么当场说明并单独提示，要么写进 docs/todo.md §8，不要悄悄大改。
-- 需要用户在"几种做法"里选择时，用清晰选项（像 docs/todo.md §8.1 那样列出 a/b/c 与各自代价）问，而不是替用户决定。
+- 需求存在实质歧义时，用清晰选项说明差异；不要对已授权步骤重复请求确认。
+
+
+## 10. 跨工具协作与交接
+
+- 所有代理共用本文规则；每次任务单另写目标、基准、允许修改范围、验收条件和交付方式。任务单不能擅自扩大用户授权。
+- 当前默认分工：主集成代理负责需求拆解、核心机制、审查合入及最终部署；Antigravity 可承接独立工具、界面及边界明确的功能。实际责任以任务单为准，不自动引入其他工具或代理。
+- 并行实现使用独立工作目录或 Git worktree，不同时修改同一份工作区。交接前记录基准提交，并将相关未提交改动纳入快照或补丁；不能只从旧提交开始而遗漏当前改动。
+- 任务单必须写明：工作目录、基准提交及附加补丁、任务目标、允许修改文件、禁止事项、验收方式。大型 `.decompile`、生成缓存和无关素材不默认全部复制。
+- **只有集成方部署共享游戏目录**。当前工程的 `Copy Mod` 构建目标会自动复制 DLL/清单，`export-pck.ps1` 也会部署 PCK；独立目录不能防止这类输出互相覆盖。
+- 并行实现方编译前必须确认自动部署已禁用或输出已隔离；无法确认时交由集成方构建，不直接运行现有部署命令。不得擅自改主工作区的构建、打包配置来绕过限制。
+- 实现方交付补丁或明确提交，以及修改文件清单、行为变化、实际验证结果、尚未验证的限制；不自行同步 Release、改版本号、推送或发布，除非任务单具有用户对应授权。
+- 集成方先检查差异与基准兼容性，保留其他未提交修改，再合入、构建、按需导出 PCK，并校验部署产物。文档或独立工具修改无需编译游戏模组。

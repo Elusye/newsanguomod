@@ -19,11 +19,11 @@ public class RewardEveryEscapePower : ModPowerTemplate
     public override PowerAssetProfile AssetProfile => new(
         IconPath: "res://newsanguo/images/powers/RewardEveryEscapePower.png",
         BigIconPath: "res://newsanguo/images/powers/RewardEveryEscapePowerBig.png");
-    public override async Task AfterCardDiscarded(PlayerChoiceContext context, CardModel card)
+    public override async Task AfterCardExhausted(PlayerChoiceContext context, CardModel card, bool causedByEthereal)
     {
         if (Owner.Player is not { } player || card.Owner != player || !Owner.IsAlive ||
-            CombatManager.Instance.IsOverOrEnding || Owner.CombatState?.CurrentSide != Owner.Side) return;
+            CombatManager.Instance.IsOverOrEnding) return;
         Flash();
-        await CardPileCmd.Draw(context, Amount, player);
+        await PowerCmd.Apply<DrunkenMightPower>(context, Owner, Amount, Owner, null);
     }
 }

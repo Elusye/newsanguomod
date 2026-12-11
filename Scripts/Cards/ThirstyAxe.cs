@@ -1,3 +1,6 @@
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -23,7 +26,19 @@ public class ThirstyAxe : NewsanguoCardTemplate
         [new DamageVar(14m, ValueProp.Move), new DynamicVar("WineMultiplier", 3m)];
     public decimal WineMultiplier => DynamicVars["WineMultiplier"].BaseValue;
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromPower<DrunkenMightPower>()];
+        [StatPowerGroups.StrengthTip()];
+    // 酒力本身已有本牌倍率，只为原版力量和活力补足剩余倍数。
+    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
+    {
+        if (cardSource != this || dealer != Owner.Creature || !props.IsPoweredAttack()) return 0m;
+        decimal bonus = 0m;
+        if (dealer.GetPower<StrengthPower>() is { } strength)
+            bonus += strength.ModifyDamageAdditive(target, amount, props, dealer, cardSource, cardPlay);
+        if (dealer.GetPower<VigorPower>() is { } vigor)
+            bonus += vigor.ModifyDamageAdditive(target, amount, props, dealer, cardSource, cardPlay);
+        return bonus * (WineMultiplier - 1m);
+    }
     protected override void OnUpgrade() => DynamicVars["WineMultiplier"].UpgradeValueBy(2m);
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {

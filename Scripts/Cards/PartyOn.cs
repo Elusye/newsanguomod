@@ -1,4 +1,3 @@
-using newsanguo.Scripts.Settings;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -28,10 +27,10 @@ public class PartyOn : NewsanguoCardTemplate
         PortraitPath: $"res://newsanguo/images/cards/{GetType().Name}.png"
     );
 
-    // 卡牌基础数值：本回合获得的能量 1、抽牌数 3（升级后能量 2、抽牌数 4）
+    // 获得1/2点能量，抽1张牌。
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new EnergyVar(1),
-        new CardsVar(3)
+        new CardsVar(1)
     ];
 
     // 悬停提示：展示能量
@@ -57,18 +56,14 @@ public class PartyOn : NewsanguoCardTemplate
         // 抽牌
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, base.Owner);
 
-        // 附加“缠身（Entangled）”能力：本回合不能打出攻击牌
-        await PowerCmd.Apply<EntangledPower>(
-            choiceContext,
-            base.Owner.Creature,
-            1,
-            base.Owner.Creature,
-            this);
+        // 本回合不能打出攻击牌。
+        await PowerCmd.Apply<EntangledPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+
     }
 
     // 升级后的效果逻辑
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars.Energy.UpgradeValueBy(1);
     }
 }

@@ -30,7 +30,7 @@ public class AGrandToast : NewsanguoCardTemplate
 
     // 卡牌基础数值：酒力层数
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DrunkenMightPower>(4m)
+        new TrialPowerVar<DrunkenMightPower>(4m, 2m, 3m, 1m)
     ];
 
     // 鼠标悬停时显示酒力提示
@@ -43,6 +43,7 @@ public class AGrandToast : NewsanguoCardTemplate
     // 打出时的效果逻辑
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        TrialCardValues.Refresh(this);
         // 播放出牌音效
         NewsanguoSfx.Play("event:/newsanguo/sfx/a_grand_toast");
 

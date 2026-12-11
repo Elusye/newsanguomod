@@ -42,7 +42,8 @@ public class WarpTime : NewsanguoCardTemplate
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [
         HeavensForce.HoverTip(),
-        HoverTipFactory.FromPower<DoubleDamagePower>()
+        HoverTipFactory.FromPower<DoubleDamagePower>(),
+        HoverTipFactory.FromPower<BlurPower>()
     ];
 
     public WarpTime() : base(-1, CardType.Status, CardRarity.Status, TargetType.None)

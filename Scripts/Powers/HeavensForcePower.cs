@@ -202,6 +202,7 @@ public class HeavensForcePower : ModPowerTemplate
         var context = new ThrowingPlayerChoiceContext();
         await HeavensForce.Lose(context, player, ConversionAmount, recordLoss: false);
         await PowerCmd.Apply<DoubleDamagePower>(context, Owner, ConversionDoubleDamage, Owner, null, silent: false);
+        await PowerCmd.Apply<BlurPower>(context, Owner, 1m, Owner, null, silent: false);
         NewsanguoSfx.Play("event:/newsanguo/sfx/heavens_force");
     }
 }

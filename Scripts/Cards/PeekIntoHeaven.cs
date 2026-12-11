@@ -47,7 +47,7 @@ public class PeekIntoHeaven : NewsanguoCardTemplate
     // 属于“天意”体系（涉及天意之力/天意侵蚀）
     public override bool IsHeavensCard => true;
 
-    public PeekIntoHeaven() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public PeekIntoHeaven() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
     }
 

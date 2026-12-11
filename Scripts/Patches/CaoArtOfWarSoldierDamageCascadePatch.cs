@@ -19,6 +19,7 @@ public static class QingzhouSoldierPreBlockTargetPatch
 {
     public static void Postfix(Creature originalTarget, ValueProp props, ref Creature? __result)
     {
+        if (CaoArtOfWarSoldierDamageCascadePatch.FindingFallbackPet) return;
         if (CaoArtOfWarSoldierDamageCascadePatch.Recalculating)
         {
             __result = null;
@@ -34,6 +35,7 @@ public static class QingzhouSoldierPreBlockTargetPatch
 public static class CaoArtOfWarSoldierDamageCascadePatch
 {
     [ThreadStatic] internal static bool Recalculating;
+    [ThreadStatic] internal static bool FindingFallbackPet;
     private static readonly ConditionalWeakTable<DamageResult, List<DamageResult>> ExtraResults = new();
     private static readonly MethodInfo Calculate = AccessTools.Method(typeof(CreatureCmd), "GetDamageResults");
 
@@ -61,9 +63,31 @@ public static class CaoArtOfWarSoldierDamageCascadePatch
             });
             remaining = loss.overkillAmount;
         }
+        // 青州兵链耗尽后，继续询问原版钩子（瓦皮等），不能直接跳到玩家格挡。
+        // 此查询跳过本模组的青州兵重定向，避免试算时仍存活的兵被再次选中。
+        if (remaining > 0)
+        {
+            Creature? fallback;
+            FindingFallbackPet = true;
+            try { fallback = Hook.ModifyPreBlockDamageTarget(combatState, target, remaining, props, dealer); }
+            finally { FindingFallbackPet = false; }
+            if (fallback is { IsAlive: true } && fallback != target && fallback.Monster is not QingzhouSoldier)
+            {
+                var loss = fallback.LoseHpInternal(remaining, dryRun: true);
+                extras.Add(new DamageResult(fallback, props)
+                {
+                    OriginalTarget = target,
+                    IntendedHpLoss = remaining,
+                    UnblockedDamage = loss.hpLost,
+                    WasTargetKilled = loss.killed,
+                    OverkillDamage = loss.overkillAmount
+                });
+                remaining = loss.overkillAmount;
+            }
+        }
         if (extras.Count == 0) return;
 
-        // 前置承伤和 BeforeWuppy 限额已结算，只重算剩余伤害的格挡／奥斯提部分。
+        // 青州兵、原版前置宠物和 BeforeWuppy 限额已结算，只重算格挡／奥斯提部分。
         Recalculating = true;
         DamageResults rest;
         try
@@ -75,6 +99,7 @@ public static class CaoArtOfWarSoldierDamageCascadePatch
         rest.preBlockRedirect = first;
         rest.beforeWuppyHpLossModifiers = __result.beforeWuppyHpLossModifiers;
         ExtraResults.Add(first, extras);
+        Godot.GD.Print($"[newsanguo][QingzhouDamage] prepared key={RuntimeHelpers.GetHashCode(first)} first={first.Receiver.CombatId} extra={extras.Count} hpLoss={string.Join(",", extras.Select(e => $"{e.Receiver.CombatId}:{e.Receiver.CurrentHp}->{e.UnblockedDamage}"))}");
         __result = rest;
     }
 
@@ -93,12 +118,33 @@ public static class QingzhouSoldierExtraDamageResultsPatch
     }
 }
 
-[HarmonyPatch(typeof(CreatureCmd), "ApplyDamageResults")]
+[HarmonyPatch]
 public static class QingzhouSoldierApplyExtraDamagePatch
 {
-    public static void Prefix(DamageResults results)
+    // 动画模组可能先编译 Damage 的调用方，导致小型 async 入口已被内联。
+    // 挂到实际执行体，而不是只构造状态机的入口；仅首次进入时扣血。
+    private static readonly MethodInfo Entry = AccessTools.Method(typeof(CreatureCmd), "ApplyDamageResults");
+    private static readonly Type StateMachine = Entry.GetCustomAttribute<AsyncStateMachineAttribute>()!.StateMachineType;
+    private static readonly FieldInfo State = AccessTools.Field(StateMachine, "<>1__state");
+    private static readonly FieldInfo Results = AccessTools.Field(StateMachine, "results");
+    public static MethodBase TargetMethod() => AccessTools.Method(StateMachine, "MoveNext");
+
+    public static void Prefix(object __instance)
     {
-        foreach (var extra in CaoArtOfWarSoldierDamageCascadePatch.Extras(results))
+        if ((int)State.GetValue(__instance)! != -1) return;
+        DamageResults results = (DamageResults)Results.GetValue(__instance)!;
+        var extras = CaoArtOfWarSoldierDamageCascadePatch.Extras(results);
+        if (results.preBlockRedirect?.Receiver.Monster is QingzhouSoldier)
+        {
+            var first = results.preBlockRedirect;
+            var patchInfo = Harmony.GetPatchInfo(TargetMethod());
+            Godot.GD.Print($"[newsanguo][QingzhouDamage] apply key={RuntimeHelpers.GetHashCode(first)} first={first.Receiver.CombatId} extra={extras.Count} prefixOwners={string.Join(",", patchInfo?.Prefixes.Select(p => p.owner) ?? Array.Empty<string>())}");
+        }
+        foreach (var extra in extras)
+        {
+            int before = extra.Receiver.CurrentHp;
             extra.Receiver.LoseHpInternal(extra.UnblockedDamage);
+            Godot.GD.Print($"[newsanguo][QingzhouDamage] applied soldier={extra.Receiver.CombatId} hp={before}->{extra.Receiver.CurrentHp} expectedLoss={extra.UnblockedDamage}");
+        }
     }
 }

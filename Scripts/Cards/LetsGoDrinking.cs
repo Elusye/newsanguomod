@@ -24,8 +24,8 @@ public sealed class LetsGoDrinking : NewsanguoCardTemplate
 
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<DrunkenMightPower>(3m),
-            new PowerVar<ToABiggerGobletPower>(2m),
+        [new TrialPowerVar<DrunkenMightPower>(3m, 1m, 2m, 1m),
+            new TrialPowerVar<ToABiggerGobletPower>(2m, 1m, 1m, 1m),
             new PowerVar<StrengthPower>(1m)];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
@@ -39,6 +39,7 @@ public sealed class LetsGoDrinking : NewsanguoCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
+        TrialCardValues.Refresh(this);
         NewsanguoSfx.Play("event:/newsanguo/sfx/lets_go_drinking");
         for (int i = 0; i < 2; i++)
         {

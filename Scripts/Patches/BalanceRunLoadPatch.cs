@@ -16,15 +16,21 @@ public static class BalanceRunLoadPatch
         .GetType("STS2RitsuLib.RunData.RunSavedDataRegistry")!
         .GetMethod("BuildPayloadFromSerializable", BindingFlags.Public | BindingFlags.Static)!;
 
-    public static void Prefix(SerializableRun save, out bool? __state)
+    public static void Prefix(SerializableRun save, out (bool? Balance, bool? Trial) __state)
     {
-        __state = BalanceAdjustments.RestoringRules;
+        __state = (BalanceAdjustments.RestoringRules, BalanceAdjustments.RestoringWineTrial);
         var payload = (string?)ReadPayload.Invoke(null, [save]);
         var data = payload is null ? null : JsonNode.Parse(payload);
+        BalanceAdjustments.RestoringWineTrial =
+            data?["_ritsulib"]?["run_saved_data"]?[Entry.ModId]?[BalanceAdjustments.DataKey]?["data"]?["WineTrial"]?.GetValue<bool>() == true;
         BalanceAdjustments.RestoringRules =
             data?["_ritsulib"]?["run_saved_data"]?[Entry.ModId]?[BalanceAdjustments.DataKey]?["data"]?["Enabled"]
                 ?.GetValue<bool>() == true;
     }
 
-    public static void Finalizer(bool? __state) => BalanceAdjustments.RestoringRules = __state;
+    public static void Finalizer((bool? Balance, bool? Trial) __state)
+    {
+        BalanceAdjustments.RestoringRules = __state.Balance;
+        BalanceAdjustments.RestoringWineTrial = __state.Trial;
+    }
 }

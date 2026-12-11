@@ -80,6 +80,7 @@ public class BeatOfDeathPower : ModPowerTemplate
             return;
         }
 
+        NewsanguoSfx.Play("event:/newsanguo/sfx/blood_loss");
         await PowerCmd.Apply<TaintedPower>(choiceContext, Owner, taintedAmount, Owner, cardPlay.Card);
     }
 

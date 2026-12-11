@@ -58,6 +58,10 @@ public class Entry
         ApplyPatch(harmony, typeof(PragmatistInitialVisibilityPatch));
         ApplyPatch(harmony, typeof(KaleidoscopeRewardPatch));
         ApplyPatch(harmony, typeof(OldCardLibraryPatch));
+        ApplyPatch(harmony, typeof(YoungVenisonDurabilityPatch));
+        ApplyPatch(harmony, typeof(YoungVenisonCombatEndPatch));
+        ApplyPatch(harmony, typeof(GuanYuDeliveryRoomPatch));
+        ApplyPatch(harmony, typeof(GuanYuDeliveryEventPatch));
         ApplyPatch(harmony, typeof(OldTarotVoiceCompatibilityPatch));
         ApplyPatch(harmony, typeof(PaelsWingDuplicateAlternativePatch));
         // 「创造模式」的选牌屏要像图鉴一样能搜索 / 筛选：复用图鉴的侧栏控件，只在那一屏生效
@@ -83,8 +87,6 @@ public class Entry
         ApplyPatch(harmony, typeof(WildNeutralAmbushersFirstFightSavePatch));
         ApplyPatch(harmony, typeof(WildNeutralAmbushersOpeningMovesPatch));
         ApplyPatch(harmony, typeof(WildNeutralAmbushersBeetleSlumberPatch));
-        ApplyPatch(harmony, typeof(ChallengeWinePatch));
-        ApplyPatch(harmony, typeof(ChallengeCombatStartPatch));
         ApplyPatch(harmony, typeof(TerritoryDragPatch));
         ApplyPatch(harmony, typeof(TerritoryRepositionGlowPatch));
         ApplyPatch(harmony, typeof(TerritoryRetainPatch));

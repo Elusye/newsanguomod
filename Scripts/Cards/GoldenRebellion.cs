@@ -44,7 +44,7 @@ public class GoldenRebellion : NeutralCardTemplate
         // 同时遵守解锁与单人/多人限制，使用战斗生成 RNG 保证联机同步。
         IEnumerable<CardModel> rareCards = Owner.Character.CardPool
             .GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
-            .Where(c => c.Rarity == CardRarity.Rare);
+            .Where(c => c.Rarity == CardRarity.Rare && c is not GoldenRebellion);
         List<CardModel> options = CardFactory.GetDistinctForCombat(base.Owner, rareCards, 3, base.Owner.RunState.Rng.CombatCardGeneration).ToList();
 
         // 升级后的“黄金起义”，三张候选均为升级版本

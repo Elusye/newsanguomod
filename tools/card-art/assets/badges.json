@@ -1,0 +1,28 @@
+{
+  "canvas": [
+    1250,
+    950
+  ],
+  "badges": [
+    {
+      "id": "jinglueshi",
+      "label": "经略使",
+      "file": "jinglueshi.png"
+    },
+    {
+      "id": "r9",
+      "label": "R9",
+      "file": "r9.png"
+    },
+    {
+      "id": "zhebang",
+      "label": "折棒",
+      "file": "zhebang.png"
+    },
+    {
+      "id": "premiere",
+      "label": "首播版",
+      "file": "premiere.png"
+    }
+  ]
+}

@@ -58,7 +58,8 @@ public class ChowDown : NewsanguoCardTemplate
         foreach (Player player in players)
         {
             CardModel copy = CreateCloneForPlayer(player);
-            await CardPileCmd.AddGeneratedCardToCombat(copy, PileType.Discard, Owner);
+            var result = await CardPileCmd.AddGeneratedCardToCombat(copy, PileType.Discard, player);
+            CardCmd.PreviewCardPileAdd(result);
         }
     }
 

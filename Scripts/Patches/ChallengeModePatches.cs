@@ -30,27 +30,27 @@ public static class ChallengeSelectionPatch
         var selector = new OptionButton
         {
             Name = "NewsanguoChallenge", ZIndex = 1,
-            Visible = BalanceAdjustments.ShowAdjustmentOptions
+            Visible = true
         };
         string[] labels = chinese
-            ? ["挑战模式：关闭", "挑战 1：原版向调整", "挑战 2：酒力获得量降低", "挑战 3：开战失去天意之力"]
-            : ["Challenge Mode: Off", "Challenge 1: Vanilla-Oriented Adjustments", "Challenge 2: Reduced Wine", "Challenge 3: Lose Heaven's Force"];
+            ? ["天意爷的试炼：关闭", "天意爷的试炼1：酒力削减"]
+            : ["Heaven's Trials: Off", "Trial 1: Reduced Wine"];
         foreach (string label in labels)
             selector.AddItem(label);
 
         selector.TooltipText = chinese
-            ? "挑战等级累计生效。\n1：启用原版向调整。\n2：卡牌给予的酒力降低 25%，向下取整。\n3：每场战斗开始时失去 5 点天意之力。"
-            : "Challenges are cumulative.\n1: Enable vanilla-oriented adjustments.\n2: Cards grant 25% less Wine, rounded down.\n3: Lose 5 Heaven's Force at the start of each combat.";
+            ? "试炼独立生效。\n试炼1（基础/升级）：\n共饮一杯：3/4酒力\n有本事你就砍了去！：6/8酒力\n真的是要醉啦！：4/6酒力\n陶醉：3/5酒力\n帅台设宴：3/4酒力\n走，喝酒去！：2/3酒力两次，1/2层换大盏\n不缺吃穿：每回合2/3酒力\n咱家不怕酸！：失去酒力后获得1/2酒力\n换大盏：1/2层\n未列出的数值不变。"
+            : "Trials are independent.\nTrial 1: Reduce Wine and Bigger Goblet amounts on specified cards only.";
 
         if (__instance.Lobby.NetService.Type == NetGameType.Client)
         {
             selector.Clear();
-            selector.AddItem(chinese ? "挑战模式：由房主选择" : "Challenge Mode: Set by Host");
+            selector.AddItem(chinese ? "天意爷的试炼：由房主选择" : "Heaven's Trials: Set by Host");
             selector.Disabled = true;
         }
         else
         {
-            selector.Selected = BalanceAdjustments.SelectedChallengeLevel;
+            selector.Selected = Math.Clamp(BalanceAdjustments.SelectedChallengeLevel, 0, 1);
             selector.ItemSelected += index => BalanceAdjustments.SelectedChallengeLevel = (int)index;
         }
 
@@ -97,41 +97,5 @@ public static class ChallengeSelectionPatch
         panel.ItemRectChanged += Reposition;
         options.Resized += Reposition;
         Callable.From(Reposition).CallDeferred();
-    }
-}
-
-[HarmonyPatch(typeof(Hook), nameof(Hook.ModifyPowerAmountGiven))]
-public static class ChallengeWinePatch
-{
-    public static void Postfix(PowerModel power, Creature giver, decimal amount, Creature? target,
-        CardModel? cardSource, ref decimal __result)
-    {
-        if (BalanceAdjustments.ChallengeLevel < 2 || cardSource is null || amount <= 0 || __result <= 0)
-            return;
-
-        if (power is DrunkenMightPower ||
-            cardSource is NewsanguoCardTemplate &&
-            SunqianUniverseVigorInterop.IsActiveResourcePower(power, target ?? giver))
-        {
-            __result = Math.Floor(__result * 0.75m);
-        }
-    }
-}
-
-[HarmonyPatch(typeof(Hook), nameof(Hook.BeforeCombatStart))]
-public static class ChallengeCombatStartPatch
-{
-    public static void Postfix(IRunState runState, ref Task __result)
-    {
-        if (BalanceAdjustments.ChallengeLevel >= 3)
-            __result = LoseHeavensForce(__result, runState);
-    }
-
-    private static async Task LoseHeavensForce(Task original, IRunState runState)
-    {
-        await original;
-        var context = new ThrowingPlayerChoiceContext();
-        foreach (var player in runState.Players)
-            await HeavensForce.Lose(context, player, 5);
     }
 }

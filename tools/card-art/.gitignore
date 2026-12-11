@@ -1,0 +1,6 @@
+.vendor/
+__pycache__/
+*.log
+template-preview.png
+ui-preview.png
+badge-preview.png

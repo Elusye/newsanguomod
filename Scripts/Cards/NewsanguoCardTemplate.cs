@@ -118,8 +118,9 @@ public abstract class NewsanguoCardTemplate : ModCardTemplate
     /// 本回合打出时是否不消耗天意之力。由“魔法禁术目录”遗物在回合开始时标记，
     /// 仅对该回合加入手牌的那张禁术牌生效，回合结束后自动失效。
     /// </summary>
+    // 图鉴使用 canonical 模板，不能读取其 Owner；模板没有战斗内免扣状态。
     public bool IsFreeHeavensForceThisTurn =>
-        _freeHeavensForceTurn == Owner?.PlayerCombatState?.TurnNumber;
+        IsMutable && _freeHeavensForceTurn == Owner?.PlayerCombatState?.TurnNumber;
 
     /// <summary>
     /// 标记为“本回合打出不消耗天意之力”。由“魔法禁术目录”遗物调用。

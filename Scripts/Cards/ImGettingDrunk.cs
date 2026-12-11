@@ -29,7 +29,7 @@ public class ImGettingDrunk : NewsanguoCardTemplate
 
     // 卡牌基础数值：立即获得的酒力（升级后 8）
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DrunkenMightPower>(6m)
+        new TrialPowerVar<DrunkenMightPower>(6m, 2m, 4m, 2m)
     ];
 
     // 悬停提示：展示“酒力”说明 + “不胜酒力”卡面说明
@@ -45,6 +45,7 @@ public class ImGettingDrunk : NewsanguoCardTemplate
     // 打出时的效果逻辑
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        TrialCardValues.Refresh(this);
         // 播放出牌音效
         NewsanguoSfx.Play("event:/newsanguo/sfx/im_getting_drunk");
 

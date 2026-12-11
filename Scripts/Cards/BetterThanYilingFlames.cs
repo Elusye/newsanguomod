@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MegaCrit.Sts2.Core.Combat;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -30,6 +31,12 @@ namespace newsanguo.Scripts.Cards;
 [RegisterCard(typeof(RetiredCardPool))]
 public class BetterThanYilingFlames : NewsanguoCardTemplate
 {
+    private bool _resolvingExhaustChoice;
+
+    // 仅暂缓胜利结算；玩家死亡时不能阻止战斗结束。
+    public override bool ShouldStopCombatFromEnding() =>
+        _resolvingExhaustChoice && Owner.Creature.IsAlive;
+
     public override bool CanBeGeneratedByModifiers => Pool is not RetiredCardPool;
     public override bool CanBeGeneratedInCombat => Pool is not RetiredCardPool;
 
@@ -92,57 +99,66 @@ public class BetterThanYilingFlames : NewsanguoCardTemplate
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
 
-        // 播放出牌音效
-        NewsanguoSfx.Play("event:/newsanguo/sfx/better_than_yiling_flames");
-
-        // 在目标脚下燃起火焰特效
-        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(cardPlay.Target));
-
-        // 1) 先造成当前伤害：本次攻击的数值在此刻已经固定，
-        //    下面消费手牌换来的成长只影响以后的打出（与卡面文案顺序一致）。
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this, cardPlay)
-            .Targeting(cardPlay.Target)
-            .Execute(choiceContext);
-
-        // 2) 从手牌中选择任意张牌消耗掉（最少 0 张，也就是可以不消耗）。
-        //    先取一份选中列表再逐张消耗：一边遍历手牌一边把牌移出牌堆会在迭代中漏牌。
-        int exhaustedCount = 0;
-        CardPile? hand = PileType.Hand.GetPile(base.Owner);
-        if (hand is not null && hand.Cards.Count > 0)
+        _resolvingExhaustChoice = true;
+        try
         {
-            List<CardModel> selectedList = (await CardSelectCmd.FromHand(
-                context: choiceContext,
-                player: base.Owner,
-                prefs: new CardSelectorPrefs(new LocString("cards", "NEWSANGUO_CARD_SELECT_ANY"), 0, hand.Cards.Count),
-                filter: null,
-                source: this)).ToList();
+            // 播放出牌音效
+            NewsanguoSfx.Play("event:/newsanguo/sfx/better_than_yiling_flames");
 
-            foreach (CardModel card in selectedList)
+            // 在目标脚下燃起火焰特效
+            NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(cardPlay.Target));
+
+            // 1) 先造成当前伤害：本次攻击的数值在此刻已经固定，
+            //    下面消费手牌换来的成长只影响以后的打出（与卡面文案顺序一致）。
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+                .FromCard(this, cardPlay)
+                .Targeting(cardPlay.Target)
+                .Execute(choiceContext);
+
+            // 2) 从手牌中选择任意张牌消耗掉（最少 0 张，也就是可以不消耗）。
+            //    先取一份选中列表再逐张消耗：一边遍历手牌一边把牌移出牌堆会在迭代中漏牌。
+            int exhaustedCount = 0;
+            CardPile? hand = PileType.Hand.GetPile(base.Owner);
+            if (hand is not null && hand.Cards.Count > 0)
             {
-                await CardCmd.Exhaust(choiceContext, card);
+                List<CardModel> selectedList = (await CardSelectCmd.FromHand(
+                    context: choiceContext,
+                    player: base.Owner,
+                    prefs: new CardSelectorPrefs(new LocString("cards", "NEWSANGUO_CARD_SELECT_ANY"), 0, hand.Cards.Count),
+                    filter: null,
+                    source: this)).ToList();
 
-                // 只有真的进了消耗堆才计数：被钩子拦下 / 未成功移动的牌不算“消耗”
-                if (card.Pile?.Type == PileType.Exhaust)
+                foreach (CardModel card in selectedList)
                 {
-                    exhaustedCount++;
+                    await CardCmd.Exhaust(choiceContext, card);
+
+                    // 只有真的进了消耗堆才计数：被钩子拦下 / 未成功移动的牌不算“消耗”
+                    if (card.Pile?.Type == PileType.Exhaust)
+                    {
+                        exhaustedCount++;
+                    }
+                }
+            }
+
+            // 3) 每消耗一张牌，本牌伤害永久增加（自身 + 牌库本体，跨战斗保留）
+            if (exhaustedCount > 0)
+            {
+                int extraDamage = DynamicVars["Increase"].IntValue * exhaustedCount;
+                BuffFromPlay(extraDamage);
+
+                // 牌库本体：升级/存档都记在它身上。复制品（CreateClone）的 DeckVersion 会被引擎清空，
+                // 因此复制品打出的成长只在本场战斗内有效——与原版「基因算法」一致。
+                if (base.DeckVersion is BetterThanYilingFlames deckCopy && !ReferenceEquals(deckCopy, this))
+                {
+                    deckCopy.BuffFromPlay(extraDamage);
                 }
             }
         }
-
-        // 3) 每消耗一张牌，本牌伤害永久增加（自身 + 牌库本体，跨战斗保留）
-        if (exhaustedCount > 0)
+        finally
         {
-            int extraDamage = DynamicVars["Increase"].IntValue * exhaustedCount;
-            BuffFromPlay(extraDamage);
-
-            // 牌库本体：升级/存档都记在它身上。复制品（CreateClone）的 DeckVersion 会被引擎清空，
-            // 因此复制品打出的成长只在本场战斗内有效——与原版「基因算法」一致。
-            if (base.DeckVersion is BetterThanYilingFlames deckCopy && !ReferenceEquals(deckCopy, this))
-            {
-                deckCopy.BuffFromPlay(extraDamage);
-            }
+            _resolvingExhaustChoice = false;
         }
+        await CombatManager.Instance.CheckWinCondition();
     }
 
     // 升级：每消耗一张牌的永久成长量 1 → 2（基础伤害不变）

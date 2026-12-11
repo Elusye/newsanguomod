@@ -17,7 +17,7 @@ public sealed class ChancellorSyndrome : NewsanguoCardTemplate
 {
     private const decimal HealFraction = 0.30m;
 
-    public ChancellorSyndrome() : base(3, CardType.Skill, CardRarity.Uncommon, TargetType.Self) { }
+    public ChancellorSyndrome() : base(3, CardType.Skill, CardRarity.Rare, TargetType.Self) { }
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, .. base.CanonicalKeywords];
     public override CardAssetProfile AssetProfile => new(

@@ -20,7 +20,7 @@ public class WellFedWellClothed : NeutralCardTemplate
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"res://newsanguo/images/cards/{GetType().Name}.png");
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<WellFedWellClothedPower>(3m), new PowerVar<PlatedArmorPower>(4m)
+        new TrialPowerVar<WellFedWellClothedPower>(3m, 1m, 2m, 1m), new PowerVar<PlatedArmorPower>(4m)
     ];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [
         HoverTipFactory.FromPower<DrunkenMightPower>(),
@@ -31,6 +31,7 @@ public class WellFedWellClothed : NeutralCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        TrialCardValues.Refresh(this);
         NewsanguoSfx.Play("event:/newsanguo/sfx/well_fed_well_clothed");
         await PowerCmd.Apply<WellFedWellClothedPower>(choiceContext, Owner.Creature,
             DynamicVars["WellFedWellClothedPower"].IntValue, Owner.Creature, this);

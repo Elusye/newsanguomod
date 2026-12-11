@@ -46,8 +46,8 @@ public class UnclesAndAunts : NewsanguoCardTemplate, IAttackHitHookListener
 
     // 悬停提示：卡面文案提到了力量与敏捷，只给这两项
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [
-        HoverTipFactory.FromPower<StrengthPower>(),
-        HoverTipFactory.FromPower<DexterityPower>()
+        StatPowerGroups.StrengthTip(),
+        StatPowerGroups.DexterityTip()
     ];
 
     public UnclesAndAunts() : base(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
@@ -58,13 +58,13 @@ public class UnclesAndAunts : NewsanguoCardTemplate, IAttackHitHookListener
     public override decimal ModifyBlockAdditive(Creature target, decimal block, ValueProp props,
         CardModel? cardSource, CardPlay? cardPlay) =>
         cardSource == this && target == Owner.Creature && props.IsPoweredCardOrMonsterMoveBlock()
-            ? target.GetPowerAmount<StrengthPower>()
+            ? StatPowerGroups.Strength(target)
             : 0m;
 
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
         cardSource == this && dealer == Owner.Creature && props.IsPoweredAttack()
-            ? dealer.GetPowerAmount<DexterityPower>()
+            ? StatPowerGroups.Dexterity(dealer)
             : 0m;
 
     // 打出时的效果逻辑

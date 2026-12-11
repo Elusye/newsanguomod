@@ -11,12 +11,18 @@ internal static class BalanceAdjustments
     {
         public bool Enabled { get; set; }
         public int ChallengeLevel { get; set; }
+        public bool WineTrial { get; set; }
     }
 
     internal const string DataKey = "balance_adjustments";
 
     // 暂时隐藏调整与挑战入口；原版向调整统一关闭。
     internal static bool ShowAdjustmentOptions => false;
+
+    [ThreadStatic] internal static bool? RestoringWineTrial;
+    internal static bool WineTrialEnabled => RestoringWineTrial ?? (ActiveRun is { } run
+        ? _rules is not null && _rules.TryGet(run, out var rules) && rules.WineTrial
+        : SelectedChallengeLevel == 1);
 
     [ThreadStatic]
     internal static bool? RestoringRules;
@@ -38,7 +44,8 @@ internal static class BalanceAdjustments
     private static Rules CreateRules() => new()
     {
         Enabled = false,
-        ChallengeLevel = SelectedChallengeLevel
+        ChallengeLevel = 0,
+        WineTrial = SelectedChallengeLevel == 1
     };
 
     internal static void Register()

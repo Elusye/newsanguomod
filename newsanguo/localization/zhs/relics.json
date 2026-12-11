@@ -36,5 +36,9 @@
   "NEWSANGUO_RELIC_SELF_CONTROL.flavor": "留得青山在，不怕没柴烧！",
   "NEWSANGUO_RELIC_HEIRLOOM_CODEX.title": "传世名典",
   "NEWSANGUO_RELIC_HEIRLOOM_CODEX.description": "在每场战斗结束时，将你本场战斗中打出的最后一张牌添加到你的牌组，并为其附魔：[purple]易碎[/purple]。",
-  "NEWSANGUO_RELIC_HEIRLOOM_CODEX.flavor": "只留最后一笔。"
+  "NEWSANGUO_RELIC_HEIRLOOM_CODEX.flavor": "只留最后一笔。",
+  "NEWSANGUO_RELIC_MARTIAL_SAINT.title": "武圣",
+  "NEWSANGUO_RELIC_MARTIAL_SAINT.description": "在你的回合开始时，将任意张[gold]手牌[/gold][gold]变化[/gold]为[purple]醇醪[/purple][gold]士兵+[/gold]。",
+  "NEWSANGUO_RELIC_MARTIAL_SAINT.flavor": "天下英雄闻我名，无不丧胆！",
+  "NEWSANGUO_RELIC_MARTIAL_SAINT.selectionPrompt": "选择任意张手牌变化为醇醪士兵+。"
 }

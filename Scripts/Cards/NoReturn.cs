@@ -36,7 +36,7 @@ public class NoReturn : NewsanguoCardTemplate
         (Pile?.Type == PileType.Play && _playedTargetName is not null ||
          _useFallback || _lockedTarget is not null && IsEligible(_lockedTarget));
     private string TargetName => Pile?.Type == PileType.Play && _playedTargetName is not null
-        ? _playedTargetName : DisplayTarget?.Title ?? string.Empty;
+        ? _playedTargetName : DisplayTarget?.Title ?? ModelDb.Card<SunBen>().Title;
     public override string Title
     {
         get
@@ -58,6 +58,7 @@ public class NoReturn : NewsanguoCardTemplate
         get
         {
             yield return HoverTipFactory.FromKeyword(CardKeyword.Exhaust);
+            yield return BracketCardReference.HoverTip();
             // 只读取已记录的目标，不在悬浮预览时改变战斗状态。
             if (HasTarget && Pile?.Type is PileType.Hand or PileType.Play && DisplayTarget is { } target)
                 yield return HoverTipFactory.FromCard(target);
@@ -71,8 +72,8 @@ public class NoReturn : NewsanguoCardTemplate
             return;
         // 从弃牌堆末尾开始，仅跳过“好厉害呀！”，避免动态名称和复制来源互相引用。
         var lastCard = PileType.Discard.GetPile(Owner).Cards.LastOrDefault(card => card is not SoImpressive);
-        _useFallback = lastCard is null;
-        _lockedTarget = lastCard is not null && IsEligible(lastCard) ? lastCard : null;
+        _useFallback = lastCard is null || BracketCardReference.IsBracketCard(lastCard);
+        _lockedTarget = !_useFallback && lastCard is not null && IsEligible(lastCard) ? lastCard : null;
         if (Pile.Type == PileType.Hand)
             NCard.FindOnTable(this)?.UpdateVisuals(PileType.Hand, CardPreviewMode.Normal);
     }

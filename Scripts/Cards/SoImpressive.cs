@@ -31,8 +31,8 @@ public class SoImpressive : NeutralCardTemplate
 
     public SoImpressive() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self) { }
 
-    private CardModel? DisplaySource => IsDupe && _copiedTarget is not null
-        ? _copiedTarget : _recordedCard ?? ModelDb.Card<SunBen>();
+    private CardModel SafeSource(CardModel? card) => card is null || BracketCardReference.IsBracketCard(card) ? ModelDb.Card<SunBen>() : card;
+    private CardModel DisplaySource => SafeSource(IsDupe && _copiedTarget is not null ? _copiedTarget : _recordedCard);
 
     private static string SourceName(CardModel? source) => source?.Title ?? string.Empty;
     private string DynamicTitle(string name)
@@ -61,10 +61,10 @@ public class SoImpressive : NeutralCardTemplate
         get
         {
             if (!IsMutable || !IsInCombat || CombatState is null)
-                return [VirtualCardHoverTip.Create()];
+                return [VirtualCardHoverTip.Create(), BracketCardReference.HoverTip()];
             CardModel? source = DisplaySource;
-            if (source is null) return [VirtualCardHoverTip.Create()];
-            return [VirtualCardHoverTip.Create(), HoverTipFactory.FromCard(source)];
+            if (source is null) return [VirtualCardHoverTip.Create(), BracketCardReference.HoverTip()];
+            return [VirtualCardHoverTip.Create(), BracketCardReference.HoverTip(), HoverTipFactory.FromCard(source)];
         }
     }
     private void InitializeRecord()
@@ -115,8 +115,8 @@ public class SoImpressive : NeutralCardTemplate
         else if (cardPlay.Card == this && (!IsDupe || _copiedTarget is null))
         {
             // 冻结这次复制目标；自身及其他同名牌均不覆盖记录。
-            _copiedTarget = _recordedCard;
-            _playedTitle = DynamicTitle(SourceName(_recordedCard));
+            _copiedTarget = SafeSource(_recordedCard);
+            _playedTitle = DynamicTitle(SourceName(SafeSource(_recordedCard)));
         }
         return Task.CompletedTask;
     }

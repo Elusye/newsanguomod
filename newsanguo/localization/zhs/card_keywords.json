@@ -6,5 +6,11 @@
   "NEWSANGUO_KEYWORD_EMBER.title": "余烬",
   "NEWSANGUO_KEYWORD_EMBER.description": "这张牌被消耗时，触发效果。",
   "NEWSANGUO_KEYWORD_TERRITORY.title": "地域牌",
-  "NEWSANGUO_KEYWORD_TERRITORY.description": "这张牌自带[gold]保留[/gold]、[gold]无法被丢弃[/gold]且[gold]无法被打出[/gold]，地域效果在[gold]手牌[/gold]中即生效。\n[gold]右键点击[/gold]手牌中的这张牌会将其[gold]消耗[/gold]。"
+  "NEWSANGUO_KEYWORD_TERRITORY.description": "这张牌自带[gold]保留[/gold]、[gold]无法被丢弃[/gold]且[gold]无法被打出[/gold]，地域效果在[gold]手牌[/gold]中即生效。\n[gold]右键点击[/gold]手牌中的这张牌会将其[gold]消耗[/gold]。",
+  "NEWSANGUO_BRACKETS.title": "方括号",
+  "NEWSANGUO_BRACKETS.description": "方括号中的内容指代某一张牌，在战斗中会实时变化。",
+  "NEWSANGUO_STRENGTH_GROUP.title": "力量类能力",
+  "NEWSANGUO_STRENGTH_GROUP.description": "包含[gold]力量[/gold]、[gold]酒力[/gold]和[gold]活力[/gold]。",
+  "NEWSANGUO_DEXTERITY_GROUP.title": "敏捷类能力",
+  "NEWSANGUO_DEXTERITY_GROUP.description": "包含[gold]敏捷[/gold]、[gold]精甲[/gold]和[gold]拉伸[/gold]。"
 }

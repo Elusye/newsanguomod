@@ -39,18 +39,24 @@ public sealed class AnthonysVacation : ModEventTemplate
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
-        bool eligible = Owner!.Deck.Cards.Count >= 20;
-        return
-        [
-            new EventOption(this, eligible ? Hurry : null, InitialOptionKey(eligible ? "HURRY" : "HURRY_LOCKED"),
-                HoverTipFactory.FromEnchantment<FineTuning>()),
-            new EventOption(this, eligible ? LetSleep : null, InitialOptionKey(eligible ? "LET_SLEEP" : "LET_SLEEP_LOCKED"),
-                HoverTipFactory.FromCard<Relax>()),
-            new EventOption(this, eligible ? null : Wrath, InitialOptionKey(eligible ? "WRATH_LOCKED" : "WRATH"),
-                HoverTipFactory.FromCard<TonyStrike>(), HoverTipFactory.FromCard<TonyDefend>()),
-            new EventOption(this, eligible ? null : PleadForMercy, InitialOptionKey(eligible ? "MERCY_LOCKED" : "MERCY"))
-                .ThatDoesDamage(DynamicVars.HpLoss.BaseValue - DynamicVars.MaxHp.BaseValue)
-        ];
+        return [new EventOption(this, EnterRoom, InitialOptionKey("ENTER"))];
+    }
+
+    private Task EnterRoom()
+    {
+        bool smallDeck = Owner!.Deck.Cards.Count < 20;
+        if (smallDeck)
+            MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom.Instance?.SetPortrait(
+                Godot.GD.Load<Godot.Texture2D>("res://newsanguo/images/events/AnthonysVacationSmallDeck.png"));
+        IReadOnlyList<EventOption> options = smallDeck
+            ? [new EventOption(this, Wrath, InitialOptionKey("WRATH"),
+                   HoverTipFactory.FromCard<TonyStrike>(), HoverTipFactory.FromCard<TonyDefend>()),
+               new EventOption(this, PleadForMercy, InitialOptionKey("MERCY"))
+                   .ThatDoesDamage(DynamicVars.HpLoss.BaseValue - DynamicVars.MaxHp.BaseValue)]
+            : [new EventOption(this, Hurry, InitialOptionKey("HURRY"), HoverTipFactory.FromEnchantment<FineTuning>()),
+               new EventOption(this, LetSleep, InitialOptionKey("LET_SLEEP"), HoverTipFactory.FromCard<Relax>())];
+        SetEventState(PageDescription(smallDeck ? "SMALL_DECK" : "IN_ROOM"), options);
+        return Task.CompletedTask;
     }
 
     private Task Hurry()

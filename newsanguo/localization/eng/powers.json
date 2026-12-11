@@ -162,8 +162,8 @@
   "NEWSANGUO_POWER_DONT_BE_ANGRY_POWER.description": "Whenever you are attacked this turn, play random Attacks from your Exhaust Pile.",
   "NEWSANGUO_POWER_DONT_BE_ANGRY_POWER.smartDescription": "Whenever you are attacked this turn, play [blue]{Amount}[/blue] random {Amount:plural:Attack|Attacks} from your Exhaust Pile.",
   "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.title": "Reward Every Escape",
-  "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.description": "Whenever you discard a card during your turn, draw cards.",
-  "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.smartDescription": "Whenever you discard a card during your turn, draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+  "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.description": "Whenever one of your cards is [gold]Exhausted[/gold], gain  [gold]Drunken Might[/gold].",
+  "NEWSANGUO_POWER_REWARD_EVERY_ESCAPE_POWER.smartDescription": "Whenever one of your cards is [gold]Exhausted[/gold], gain [blue]{Amount}[/blue] [gold]Drunken Might[/gold].",
   "NEWSANGUO_REVERSAL_WEAK.title": "Weak (Reversed)",
   "NEWSANGUO_REVERSAL_WEAK.description": "Weak is reversed: Attacks deal [blue]{Percent:0.##}%[/blue] more damage.",
   "NEWSANGUO_REVERSAL_WEAK.smartDescription": "Attacks deal [blue]{Percent:0.##}%[/blue] more damage for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
@@ -188,8 +188,8 @@
   "NEWSANGUO_POWER_WINE_IS_THE_OLD_HERO_POWER.title": "Wine Is the Old Hero",
   "NEWSANGUO_POWER_WINE_IS_THE_OLD_HERO_POWER.description": "At the start of your next turn, each stack grants {WinePowerName} equal to half your current [gold]Block[/gold].",
   "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.title": "Follow Heaven’s Will",
-  "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.description": "Whenever you gain [gold]Heaven’s Force[/gold], gain additional Heaven’s Force.",
-  "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.smartDescription": "Whenever you gain [gold]Heaven’s Force[/gold], gain [blue]{Amount}[/blue] more.",
+  "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.description": "Whenever you gain [gold]Heaven’s Force[/gold], draw 1 card(s).",
+  "NEWSANGUO_POWER_FOLLOW_HEAVENS_WILL_POWER.smartDescription": "Whenever you gain [gold]Heaven’s Force[/gold], draw [blue]{Amount}[/blue] card(s).",
   "NEWSANGUO_REVERSAL_TAINTED.title": "Tainted (Reversed)",
   "NEWSANGUO_REVERSAL_TAINTED.description": "Tainted is reversed: Receive [blue]{Amount}[/blue] less damage from Attacks. Removed at the end of the enemy turn.",
   "NEWSANGUO_REVERSAL_TAINTED.smartDescription": "Tainted is reversed: Receive [blue]{Amount}[/blue] less damage from Attacks. Removed at the end of the enemy turn.",
@@ -201,5 +201,8 @@
   "NEWSANGUO_POWER_OLD_HARD_TO_KILL_POWER.smartDescription": "Damage taken per hit cannot exceed [blue]{Amount}[/blue].",
   "NEWSANGUO_POWER_OLD_MYTHIC_FORM_POWER.title": "Mythic Form (Old)",
   "NEWSANGUO_POWER_OLD_MYTHIC_FORM_POWER.description": "At the start of your turn, add [blue]{Amount}[/blue] random [gold]Tarot[/gold] cards to your [gold]hand[/gold]. [blue]{Upgraded}[/blue] are Upgraded.",
-  "NEWSANGUO_POWER_OLD_MYTHIC_FORM_POWER.smartDescription": "At the start of your turn, add [blue]{Amount}[/blue] random [gold]Tarot[/gold] cards to your [gold]hand[/gold]. [blue]{Upgraded}[/blue] are Upgraded."
+  "NEWSANGUO_POWER_OLD_MYTHIC_FORM_POWER.smartDescription": "At the start of your turn, add [blue]{Amount}[/blue] random [gold]Tarot[/gold] cards to your [gold]hand[/gold]. [blue]{Upgraded}[/blue] are Upgraded.",
+  "NEWSANGUO_POWER_FINE_SPIRIT_POWER.title": "Fine Spirit",
+  "NEWSANGUO_POWER_FINE_SPIRIT_POWER.description": "For each card played this turn, gain Strength next turn.",
+  "NEWSANGUO_POWER_FINE_SPIRIT_POWER.smartDescription": "For each card played this turn, gain [blue]{Amount}[/blue] Strength next turn."
 }

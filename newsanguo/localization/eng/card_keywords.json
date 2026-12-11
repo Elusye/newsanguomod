@@ -6,5 +6,11 @@
   "NEWSANGUO_KEYWORD_EMBER.title": "Ember",
   "NEWSANGUO_KEYWORD_EMBER.description": "When this card is exhausted, trigger its effect.",
   "NEWSANGUO_KEYWORD_TERRITORY.title": "Territory",
-  "NEWSANGUO_KEYWORD_TERRITORY.description": "This card has [gold]Retain[/gold] , [gold]cannot be discarded[/gold], and [gold]cannot be played[/gold]. Its Territory effect is active while in your [gold]Hand[/gold].\n[gold]Right-click[/gold] this card in your Hand to [gold]Exhaust[/gold] it."
+  "NEWSANGUO_KEYWORD_TERRITORY.description": "This card has [gold]Retain[/gold] , [gold]cannot be discarded[/gold], and [gold]cannot be played[/gold]. Its Territory effect is active while in your [gold]Hand[/gold].\n[gold]Right-click[/gold] this card in your Hand to [gold]Exhaust[/gold] it.",
+  "NEWSANGUO_BRACKETS.title": "Brackets",
+  "NEWSANGUO_BRACKETS.description": "The text in brackets refers to a card and updates during combat.",
+  "NEWSANGUO_STRENGTH_GROUP.title": "Strength-type Powers",
+  "NEWSANGUO_STRENGTH_GROUP.description": "Includes [gold]Strength[/gold], [gold]Drunken Might[/gold], and [gold]Vigor[/gold].",
+  "NEWSANGUO_DEXTERITY_GROUP.title": "Dexterity-type Powers",
+  "NEWSANGUO_DEXTERITY_GROUP.description": "Includes [gold]Dexterity[/gold], [gold]Fine Armor[/gold], and [gold]Stretch[/gold]."
 }

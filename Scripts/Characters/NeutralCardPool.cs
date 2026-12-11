@@ -44,8 +44,6 @@ public class NeutralCardPool : TypeListCardPoolModel
         content.RegisterCard<ShuHanCardPool, newsanguo.Scripts.Cards.WhatToEat>();
         content.RegisterCard<NewsanguoCardPool, newsanguo.Scripts.Cards.WellFedWellClothed>();
         content.RegisterCard<ShuHanCardPool, newsanguo.Scripts.Cards.WellFedWellClothed>();
-        content.RegisterCard<NewsanguoCardPool, newsanguo.Scripts.Cards.FeelNoAcid>();
-        content.RegisterCard<ShuHanCardPool, newsanguo.Scripts.Cards.FeelNoAcid>();
         content.RegisterCard<NewsanguoCardPool, newsanguo.Scripts.Cards.SoImpressive>();
         content.RegisterCard<ShuHanCardPool, newsanguo.Scripts.Cards.SoImpressive>();
     }

@@ -34,10 +34,10 @@ public class LongevitySpell : NewsanguoCardTemplate
     // 卡牌自带“消耗”关键词（合并 base 以保留模板附加的模组关键词）
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, .. base.CanonicalKeywords];
 
-    // 卡牌基础数值：失去 6 点天意之力；抽 3 张牌（升级后 5）
+    // 卡牌基础数值：失去 2 点天意之力；抽 3 张牌（升级后 5）
     // HeavensForceVar：被“魔法禁术目录”标记的回合内，卡面显示 0 点
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new HeavensForceVar(6m),
+        new HeavensForceVar(2m),
         new CardsVar(3)
     ];
 

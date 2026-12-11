@@ -78,6 +78,7 @@ public static class HeavensForce
         );
 
         Id = Definition.Id;
+        HeavensForceCardCostUi.Register(resources);
 
         // 战斗 UI：把计数器放在能量计数器旁边
         resources.RegisterCombatUi(
@@ -272,8 +273,6 @@ public static class HeavensForce
         }
 
         int previous = Get(player);
-        // 额外点数合并进同一次获得，避免再次触发获得事件。
-        amount += player.Creature.GetPowerAmount<FollowHeavensWillPower>();
         await SecondaryResourceCmd.Gain(player, Id, amount, source);
         int gained = Get(player) - previous;
         HeavensForcePower? power = await SyncPower(choiceContext, player);
@@ -325,7 +324,6 @@ public static class HeavensForce
             if (AntiMagicField.PreventsHeavensForceGain(player))
                 return;
 
-            amount += player.Creature.GetPowerAmount<FollowHeavensWillPower>();
         }
 
         await SecondaryResourceCmd.Set(player, Id, amount, source);
@@ -350,6 +348,10 @@ public static class HeavensForce
 
         foreach (var card in combatState.AllCards.OfType<NewsanguoCardTemplate>().ToArray())
             await card.OnHeavensForceGained(choiceContext, amount);
+
+        int draw = player.Creature.GetPowerAmount<FollowHeavensWillPower>();
+        if (draw > 0 && player.Creature.IsAlive && !CombatManager.Instance.IsOverOrEnding)
+            await CardPileCmd.Draw(choiceContext, draw, player);
     }
 
     // 数值实际减少后，通知该玩家战斗中所有的新三国卡牌。

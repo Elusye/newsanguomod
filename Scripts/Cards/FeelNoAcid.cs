@@ -18,8 +18,8 @@ using newsanguo.Scripts.Powers;
 namespace newsanguo.Scripts.Cards;
 
 // 注册卡牌到新三国专属卡池
-[RegisterCard(typeof(NeutralCardPool))]
-public class FeelNoAcid : NeutralCardTemplate
+[RegisterCard(typeof(ShuHanCardPool))]
+public class FeelNoAcid : NewsanguoCardTemplate
 {
 
     // 卡图资源
@@ -29,7 +29,7 @@ public class FeelNoAcid : NeutralCardTemplate
 
     // 卡牌基础数值：每当你失去酒力时，获得 2 点酒力（调整此处的 2 即可联动卡面描述）
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<FeelNoAcidPower>(2m)
+        new TrialPowerVar<FeelNoAcidPower>(2m, 1m, 1m, 1m)
     ];
 
     // 孙乾角色的触发条件与补偿都使用活力；其余角色仍使用酒力。
@@ -52,6 +52,7 @@ public class FeelNoAcid : NeutralCardTemplate
     // 打出时的效果逻辑
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        TrialCardValues.Refresh(this);
         // 播放出牌音效
         NewsanguoSfx.Play("event:/newsanguo/sfx/feel_no_acid");
 

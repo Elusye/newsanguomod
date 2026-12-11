@@ -32,7 +32,7 @@ public class Intoxicated : NewsanguoCardTemplate
     // 卡牌基础数值：获得 4 点酒力（升级后 7）。
     // 用 PowerVar<DrunkenMightPower>：卡面数字会把“换大盏”等酒力加成算进去，与实际结算一致。
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DrunkenMightPower>(4m)
+        new TrialPowerVar<DrunkenMightPower>(4m, 3m, 3m, 2m)
     ];
 
     // 悬停提示：展示“酒力”说明
@@ -62,6 +62,7 @@ public class Intoxicated : NewsanguoCardTemplate
     // 打出时的效果逻辑
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        TrialCardValues.Refresh(this);
         NewsanguoSfx.Play("event:/newsanguo/sfx/intoxicated");
 
         // 播放角色施法动画

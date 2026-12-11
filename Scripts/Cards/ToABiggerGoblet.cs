@@ -32,7 +32,7 @@ public class ToABiggerGoblet : NewsanguoCardTemplate
 
     // 卡牌基础数值：换大盏层数
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<ToABiggerGobletPower>(2m)
+        new TrialPowerVar<ToABiggerGobletPower>(2m, 1m, 1m, 1m)
     ];
 
     // 鼠标悬停时显示酒力提示
@@ -55,6 +55,7 @@ public class ToABiggerGoblet : NewsanguoCardTemplate
     // 打出时的效果逻辑
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        TrialCardValues.Refresh(this);
         // 播放出牌音效
         NewsanguoSfx.Play("event:/newsanguo/sfx/to_a_bigger_goblet");
 
