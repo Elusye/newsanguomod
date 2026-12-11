@@ -45,6 +45,7 @@ public class Entry
         ApplyPatch(harmony, typeof(PlayerDeathSfxPatch));
         ApplyPatch(harmony, typeof(EngineSfxRedirectPatch));
         ApplyPatch(harmony, typeof(SecondAmountLabelPatch));
+        ApplyPatch(harmony, typeof(FineTuningAmountColorPatch));
         ApplyPatch(harmony, typeof(HeavensForceHoverTipPatch));
         ApplyPatch(harmony, typeof(HeavensForcePlayLimitPatch));
         ApplyPatch(harmony, typeof(PaelsEyeTakeoverPatch));

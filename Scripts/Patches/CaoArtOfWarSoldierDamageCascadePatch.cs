@@ -40,7 +40,7 @@ public static class CaoArtOfWarSoldierDamageCascadePatch
     private static readonly MethodInfo Calculate = AccessTools.Method(typeof(CreatureCmd), "GetDamageResults");
 
     public static void Postfix(IRunState runState, ICombatState? combatState, Creature target,
-        ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay, ref DamageResults __result)
+        ValueProp props, Creature? dealer, CardModel? cardSource, object[] __args, ref DamageResults __result)
     {
         if (Recalculating || __result.preBlockRedirect is not { } first ||
             first.Receiver.Monster is not QingzhouSoldier || first.Receiver.PetOwner?.Creature != target ||
@@ -92,8 +92,12 @@ public static class CaoArtOfWarSoldierDamageCascadePatch
         DamageResults rest;
         try
         {
-            rest = (DamageResults)Calculate.Invoke(null,
-                [runState, combatState, target, (decimal)remaining, props, dealer, cardSource, cardPlay])!;
+            // 0.115 将末尾 CardPlay 改为 DamagePreviewTiming；保留原始参数，
+            // 仅替换剩余伤害，避免绑定旧参数导致整个补丁挂载失败。
+            object[] arguments = (object[])__args.Clone();
+            int damageIndex = Array.FindIndex(Calculate.GetParameters(), parameter => parameter.Name == "damage");
+            arguments[damageIndex] = (decimal)remaining;
+            rest = (DamageResults)Calculate.Invoke(null, arguments)!;
         }
         finally { Recalculating = false; }
         rest.preBlockRedirect = first;
